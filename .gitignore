@@ -1,6 +1,9 @@
 review.uk.md
 # Local library and generated downloads
-/site/pdf/
+/site/pdf/*
+!/site/pdf/wireless-technology.pdf
+!/site/pdf/wave-polarization.pdf
+!/site/pdf/cheng.pdf
 /site/projects/fmcw/*.bundle
 /site/projects/fmcw/*.zip
 /dist/
