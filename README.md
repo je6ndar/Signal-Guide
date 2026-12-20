@@ -25,4 +25,4 @@ git push origin master
 git subtree push --prefix=site origin gh-pages
 ```
 
-The Library catalog is generated from all entries in `sources`, grouped by type. Citations into Holton, Cheng and the course notes are consolidated into their parent resource. The public version uses external references in place of local books. Course notes remain visible in the Library with a local-access label; course-only links are hidden on topic pages. The original workspace serves private reading copies at loopback port 8073. Keep private files out of both branches.
+The Library catalog is generated from all entries in `sources`, grouped by type. Citations into Holton, Cheng and the course notes are consolidated into their parent resource. PySDR appears once, linking to its homepage; topic pages retain links to specific sections. The public version uses external references in place of local books. Course notes remain visible in the Library with a label explaining that their PDFs are not published on the site; course-only links are hidden on topic pages. The original workspace serves private reading copies at loopback port 8073. Keep private files out of both branches.

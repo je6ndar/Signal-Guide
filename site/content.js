@@ -111,6 +111,7 @@ const levels = {
   "hardware": "Applied"
 };
 const sources = {
+  "pysdr": ["PySDR", ["A Guide to SDR and DSP using Python", "Посібник із SDR та DSP на Python"], "https://pysdr.org/"],
   "conv": ["How to Understand Convolution", ["Iain Collings · Video", "Iain Collings · Відео"], "https://youtu.be/x3Fdd6V_Hok"],
   "down": ["Understanding Aliasing in Digital Down Sampling", ["Iain Collings · Video", "Iain Collings · Відео"], "https://youtu.be/catAIpeJzB4"],
   "alias": ["How to Understand Aliasing in Digital Sampling", ["Iain Collings · Video", "Iain Collings · Відео"], "https://youtu.be/y7UOQ_aF9C0"],

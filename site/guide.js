@@ -29,7 +29,7 @@ for(const [,items] of groups){
 const librarySections=[
  [['Books','Книги']],
  [['Course notes','Конспекти']],
- [['PySDR chapters and references','Розділи та посилання PySDR']],
+ [['Online textbooks','Онлайн-підручники']],
  [['Videos','Відео']],
  [['Interactive labs','Інтерактивні роботи']],
  [['Projects and code','Проєкти та код']],
@@ -39,7 +39,7 @@ const librarySections=[
 const libraryRoots={holton:'h',cheng:'cheng','wireless-technology':'wt','wave-polarization':'em'};
 const libraryKeys=new Set();
 for(const key of Object.keys(sources)){
- const root=libraryRoots[pdfFiles[key]?.file]||key;
+ const root=sources[key][2].startsWith('https://pysdr.org/')?'pysdr':libraryRoots[pdfFiles[key]?.file]||key;
  if(libraryKeys.has(root))continue;
  libraryKeys.add(root);
  const url=sources[root][2];
@@ -114,7 +114,7 @@ function source(k){
  const [title,sub,external]=sources[k],video=k==='arr'||external.includes('youtu');
  const pdf=localLibrary&&pdfFiles[k],page=pdf?.page||pdf?.pages?.[active];
  const url=pdf?pdfURL(pdf.file,page):external;
- if(!url)return `<div class="source unavailable"><div><strong>${t(title)}</strong><em>${t(sub)} · ${tr('Available in the local library','Доступно в локальній бібліотеці')}</em></div></div>`;
+ if(!url)return `<div class="source unavailable"><div><strong>${t(title)}</strong><em>${t(sub)} · ${tr('PDF not published on this site','PDF не опубліковано на цьому сайті')}</em></div></div>`;
  const label=pdf&&k==='van'?tr('PDF · Part 1 of 2 · ','PDF · Частина 1 з 2 · '):pdf&&!t(sub).endsWith('PDF')?'PDF · ':'';
  const second=pdf&&k==='van'?`<a class="source" href="pdf/van-trees-2.pdf" target="_blank" rel="noopener noreferrer">Optimum Array Processing · ${tr('Part 2 of 2','Частина 2 з 2')}<em>PDF · ${tr('Chapter 7 onwards','Від глави 7')}</em><b>↗</b></a>`:'';
  const action=url.startsWith('#')?'':/\.(zip|bundle)$/.test(url)?'download':'target="_blank" rel="noopener noreferrer"';
