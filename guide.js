@@ -2,11 +2,14 @@ const $=q=>document.querySelector(q);
 let lang=localStorage.getItem('language')==='uk'?'uk':'en';
 const tr=(en,uk)=>lang==='en'?en:uk;
 const t=value=>Array.isArray(value)?tr(...value):value;
-// Private reading copies exist only in the local working directory.
+// Other reading copies remain private to the local working directory.
 const localLibrary=location.protocol==='file:' || (['127.0.0.1','localhost'].includes(location.hostname) && location.port==='8073');
+const publishedPDFs=new Set(['wireless-technology','wave-polarization','cheng']);
+function availablePDF(key){
+ const pdf=pdfFiles[key];
+ return pdf&&(localLibrary||publishedPDFs.has(pdf.file))?pdf:null;
+}
 if(!localLibrary){
- const cheng='https://www.pearson.com/en-gb/subject-catalog/p/Cheng-Field-and-Wave-Electromagnetics-Pearson-New-International-Edition-2nd-Edition/P200000003925';
- sources.cheng[2]=sources['cheng-pol'][2]=cheng;
  sources['blade-pdf'][2]='https://github.com/je6ndar/bladerf-fmcw-radar/blob/master/docs/fmcw-formulas.pdf';
  for(const key of Object.keys(sources))if(key.startsWith('@'))sources[key][2]=sources.h[2];
 }
@@ -17,7 +20,7 @@ for(const [,items] of groups){
   if(!localLibrary){
    for(let j=sections.length-1;j>=0;j--){
     const [heading,...ids]=sections[j];
-    const visible=ids.filter(key=>sources[key][2]);
+    const visible=ids.filter(key=>sources[key][2]||availablePDF(key));
     if(ids.length&&!visible.length)sections.splice(j,1);
     else sections[j]=[heading,...visible];
    }
@@ -112,7 +115,7 @@ function radarPreview(index){
 }
 function source(k){
  const [title,sub,external]=sources[k],video=k==='arr'||external.includes('youtu');
- const pdf=localLibrary&&pdfFiles[k],page=pdf?.page||pdf?.pages?.[active];
+ const pdf=availablePDF(k),page=pdf?.page||pdf?.pages?.[active];
  const url=pdf?pdfURL(pdf.file,page):external;
  if(!url)return `<div class="source unavailable"><div><strong>${t(title)}</strong><em>${t(sub)} · ${tr('PDF not published on this site','PDF не опубліковано на цьому сайті')}</em></div></div>`;
  const label=pdf&&k==='van'?tr('PDF · Part 1 of 2 · ','PDF · Частина 1 з 2 · '):pdf&&!t(sub).endsWith('PDF')?'PDF · ':'';
