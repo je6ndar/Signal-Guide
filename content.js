@@ -53,7 +53,7 @@ const groups = [
   ]],
   [["Resources", "Джерела"], [
     ["channels", ["Channels", "Канали"], [[["YouTube", "YouTube"], "iain-channel", "bruner", "space"]]],
-    ["books", ["Library", "Бібліотека"], [[["Signal processing and electromagnetics", "Обробка сигналів та електромагнетизм"], "s", "h", "cheng"], [["Course notes", "Конспекти"], "wt1"], [["Videos and articles", "Відео й статті"], "iq", "ft", "fft", "alias", "down", "conv", "hop", "ofdm", "uav"], [["Antenna arrays", "Антенні решітки"], "arr", "van", "frost", "li", "gps"]]]
+    ["books", ["Library", "Бібліотека"], []]
   ]]
 ];
 const advanced = {
@@ -255,6 +255,8 @@ const sources = {
   "wt19": ["Phasor and IQ Representation", ["Wireless Technology · Course notes · p. 19", "Wireless Technology · Конспект · с. 19"], ""],
   "wt25": ["Antennas and Propagation", ["Wireless Technology · Course notes · p. 25", "Wireless Technology · Конспект · с. 25"], ""],
   "wt42": ["Noise in Wireless Systems", ["Wireless Technology · Course notes · p. 42", "Wireless Technology · Конспект · с. 42"], ""],
+  "wt": ["Wireless Technology", ["Course notes", "Конспект"], ""],
+  "em": [["Electromagnetics · Wave Polarization", "Електромагнетизм · Поляризація хвиль"], ["Course notes · §18.1–18.3", "Конспект · §18.1–18.3"], ""],
   "wt1": ["Introduction to Wireless Technology", ["Wireless Technology · Course notes · p. 1", "Wireless Technology · Конспект · с. 1"], ""],
   "pol": ["Wave Polarization and Antenna Polarization", "Antenna Theory", "https://www.antenna-theory.com/basics/polarization.php"],
   "cheng": ["Field and Wave Electromagnetics", "David K. Cheng · 2nd ed.", ""],
@@ -385,6 +387,8 @@ const sources = {
   "mitexp": ["Synthetic Aperture Radar Experiment", "MIT OpenCourseWare · PDF", "https://ocw.mit.edu/courses/res-ll-003-build-a-small-radar-system-capable-of-sensing-range-doppler-and-synthetic-aperture-radar-imaging-january-iap-2011/c5e89e34d0affe082075ec25449777ff_MITRES_LL_003IAP11_exp03.pdf"]
 };
 const pdfFiles = {
+  "wt": {"file": "wireless-technology", "page": 1},
+  "em": {"file": "wave-polarization", "page": 1},
   "h": {"file": "holton"},
   "van": {"file": "van-trees-1", "pages": {"beamforming": 471}},
   "li": {"file": "li-stoica"},

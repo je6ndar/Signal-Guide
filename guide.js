@@ -24,6 +24,36 @@ for(const [,items] of groups){
   }
  }
 }
+// Build the catalog from the source registry so new references appear automatically.
+// Page-specific citations share a single book or course-notes entry.
+const librarySections=[
+ [['Books','Книги']],
+ [['Course notes','Конспекти']],
+ [['PySDR chapters and references','Розділи та посилання PySDR']],
+ [['Videos','Відео']],
+ [['Interactive labs','Інтерактивні роботи']],
+ [['Projects and code','Проєкти та код']],
+ [['Articles and courses','Статті та курси']],
+ [['Channels','Канали']]
+];
+const libraryRoots={holton:'h',cheng:'cheng','wireless-technology':'wt','wave-polarization':'em'};
+const libraryKeys=new Set();
+for(const key of Object.keys(sources)){
+ const root=libraryRoots[pdfFiles[key]?.file]||key;
+ if(libraryKeys.has(root))continue;
+ libraryKeys.add(root);
+ const url=sources[root][2];
+ const category=['s','h','cheng','van','li'].includes(root)?0:
+  ['wt','em'].includes(root)?1:
+  url.includes('pysdr.org')?2:
+  ['bruner','space','iain-channel'].includes(root)?7:
+  root==='arr'||url.includes('youtu')?3:
+  url.includes('gnuradioworld.com')?4:
+  url.includes('github.com')||url.startsWith('#')||root==='blade-pdf'?5:6;
+ librarySections[category].push(root);
+}
+const library=groups.flatMap(([,items])=>items).find(([id])=>id==='books');
+library[2]=librarySections.filter(section=>section.length>1);
 const pages=groups.flatMap(([group,items])=>items.map(p=>[...p,group]));
 const redirects={receivers:'sdr/2',lines:'gain',analog:'modulation',antennas:'propagation',rfnoise:'noise'};
 function polarization(){
@@ -84,6 +114,7 @@ function source(k){
  const [title,sub,external]=sources[k],video=k==='arr'||external.includes('youtu');
  const pdf=localLibrary&&pdfFiles[k],page=pdf?.page||pdf?.pages?.[active];
  const url=pdf?pdfURL(pdf.file,page):external;
+ if(!url)return `<div class="source unavailable"><div><strong>${t(title)}</strong><em>${t(sub)} · ${tr('Available in the local library','Доступно в локальній бібліотеці')}</em></div></div>`;
  const label=pdf&&k==='van'?tr('PDF · Part 1 of 2 · ','PDF · Частина 1 з 2 · '):pdf&&!t(sub).endsWith('PDF')?'PDF · ':'';
  const second=pdf&&k==='van'?`<a class="source" href="pdf/van-trees-2.pdf" target="_blank" rel="noopener noreferrer">Optimum Array Processing · ${tr('Part 2 of 2','Частина 2 з 2')}<em>PDF · ${tr('Chapter 7 onwards','Від глави 7')}</em><b>↗</b></a>`:'';
  const action=url.startsWith('#')?'':/\.(zip|bundle)$/.test(url)?'download':'target="_blank" rel="noopener noreferrer"';
@@ -102,6 +133,7 @@ function render(){
  folded.delete(t(group));
  active=id;document.title=t(title)+' — Signal Guide';input.value='';menu();closeMenu();
  $('main').innerHTML=`<article><div class="crumb"><a href="#sdr">Signal Guide</a><span>›</span>${t(group)}</div>${levels[id]?'<div class="level">'+badge(id)+levels[id]+'</div>':''}<h1>${t(title)}</h1>
+ ${id==='books'?'<p class="lead">'+tr('All resources in the guide, grouped by type. Books and course notes are listed once; topic pages link to the relevant sections.','Усі ресурси путівника за типами. Книги й конспекти наведено по одному разу; сторінки тем містять посилання на потрібні розділи.')+'</p>':''}
  ${id==='sdr'?'<figure><a href="rtl-sdr.png" target="_blank"><img src="rtl-sdr.png" width="459" height="435" alt="'+tr('RTL-SDR tuner, ADC and digital I/Q paths','Тюнер RTL-SDR, АЦП і цифрові гілки I/Q')+'"></a></figure>':''}
  ${sections.map(([h,...ids],j)=>`<h2 id="part${j}">${t(h)}${h===deeperHeading?'<span class="deep"><span class="dot Advanced"></span>Advanced</span>':''}</h2>${id==='polarization'&&j===0?polarization():''}${id==='bladerf'?radarPreview(j):''}${ids.map(source).join('')}`).join('')}
  <footer></footer></article>`;

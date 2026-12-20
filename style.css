@@ -61,3 +61,5 @@ figure img{display:block;width:min(100%,415px);height:auto;margin:26px auto 0}
 .shortcut{font-weight:600;font-size:14px;margin-left:20px}
 @media(min-width:761px) and (max-width:1100px){header label{width:24vw;margin-left:12px}.shortcut,.books{font-size:13px;margin-left:12px}header{padding-right:10px}}
 @media(max-width:850px){.shortcut{display:none}}
+
+.source.unavailable{color:#394961}.source.unavailable:hover strong{text-decoration:none}
