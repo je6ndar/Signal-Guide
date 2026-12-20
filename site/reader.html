@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Guide · PDF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#172541;background:#e6ebf2}
+header{height:54px;background:white;display:flex;align-items:center;justify-content:center;gap:12px}
+a{color:#2056de}input,button{font:inherit;border:1px solid #c9d4e5;background:white;padding:5px;border-radius:4px}
+button{cursor:pointer;width:32px}input{width:66px}
+main{position:absolute;inset:54px 0 0;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable}
+section{position:relative;background:white;margin:0 auto 12px;width:var(--width);overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.textLayer{position:absolute;inset:0;line-height:1;overflow:clip;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size,1));--min-font-size-inv:calc(1/var(--min-font-size,1))}
+.textLayer :is(span,br){position:absolute;color:transparent;white-space:pre;cursor:text;transform-origin:0 0;font-size:calc(var(--text-scale-factor)*var(--font-height));transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(var(--min-font-size-inv))}
+.textLayer .markedContent{display:contents}::selection{background:#3562ed45}
+@media(max-width:540px){header{gap:6px;font-size:12px}header b{display:none}}
+</style>
+<header><b>Signal Guide</b><button id="prev">‹</button><input id="number" type="number" min="1"><span></span><button id="next">›</button><button id="less">−</button><button id="more">+</button><a>PDF ↗</a></header>
+<main tabindex="0"></main>
+<script type="module" src="reader.js"></script>
+</html>

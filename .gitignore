@@ -1,0 +1,8 @@
+review.uk.md
+# Local library and generated downloads
+/site/pdf/
+/site/projects/fmcw/*.bundle
+/site/projects/fmcw/*.zip
+/dist/
+/site/polarization.png
+/site/projects/fmcw/*.pdf
